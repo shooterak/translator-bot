@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Polyglot Bot{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h1>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-server"></i> Servers</h5>
+                <h2>{{ stats.total_guilds }}</h2>
+                <small>Active servers</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-hash"></i> Channels</h5>
+                <h2>{{ stats.total_channels }}</h2>
+                <small>Auto-translate channels</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-people"></i> Users</h5>
+                <h2>{{ stats.total_users }}</h2>
+                <small>Users with preferences</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-arrow-left-right"></i> Relays</h5>
+                <h2>{{ stats.total_relays }}</h2>
+                <small>Cross-channel relays</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-list"></i> Active Channels
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Guild ID</th>
+                                <th>Channel ID</th>
+                                <th>Language</th>
+                                <th>Users</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for guild in guilds %}
+                            <tr>
+                                <td>{{ guild.guild_id }}</td>
+                                <td>{{ guild.channel_id }}</td>
+                                <td><span class="badge bg-primary">{{ guild.target_lang.upper() }}</span></td>
+                                <td>{{ guild.user_count or 0 }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center">No active channels</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

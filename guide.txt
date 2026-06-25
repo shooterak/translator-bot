@@ -1,0 +1,496 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║           🌐 POLYGLOT TRANSLATOR BOT - HELP GUIDE            ║
+║                                                               ║
+║              Your AI-Powered Translation Assistant           ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+
+📖 TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════════
+
+  1.  Quick Start
+  2.  Commands (Text Commands)
+  3.  Commands (Slash Commands)
+  4.  Reaction Features
+  5.  Auto-Translation Features
+  6.  How It Works
+  7.  Examples
+  8.  Available Languages
+  9.  Tips & Best Practices
+  10. Troubleshooting
+  11. Command Quick Reference
+
+
+═══════════════════════════════════════════════════════════════
+1. QUICK START
+═══════════════════════════════════════════════════════════════
+
+Step 1: Set your language preference by reacting to any message
+        with a flag (🇺🇸 🇪🇸 🇫🇷 🇩🇪 🇯🇵 🇨🇳 etc.)
+
+Step 2: Try translating a message by reacting with a flag
+
+Step 3: Use !translate or /translate to translate text
+
+That's it! You're ready to go.
+
+
+═══════════════════════════════════════════════════════════════
+2. TEXT COMMANDS (Type these with ! prefix)
+═══════════════════════════════════════════════════════════════
+
+!ping
+    └─ Check bot latency and response time
+    └─ Example: !ping
+    └─ Reply: "🏓 Pong! Latency: 45ms"
+
+!langmenu
+    └─ Post an interactive language selection menu
+    └─ React with flags to set your language preference
+    └─ Example: !langmenu
+
+!translate "text" target: [language]
+    └─ Translate specific text to any language
+    └─ Example: !translate "Hello world" target: es
+    └─ Example: !translate "Good morning" target: fr
+
+!setlang [language]
+    └─ Set your default translation language
+    └─ Example: !setlang es
+    └─ Example: !setlang fr
+
+!mylang
+    └─ Check your current saved language preference
+    └─ Example: !mylang
+    └─ Reply: "🌐 Your preferred language is ES"
+
+!languages
+    └─ Show all available languages and their flags
+    └─ Example: !languages
+
+!autochannel [language]
+    └─ [ADMIN ONLY] Auto-translate all messages in this channel
+    └─ Example: !autochannel es
+    └─ Example: !autochannel fr
+
+!testtranslate "text"
+    └─ Test translation to Spanish, French, and German
+    └─ Example: !testtranslate "Hello world"
+
+
+═══════════════════════════════════════════════════════════════
+3. SLASH COMMANDS (Type these with / prefix)
+═══════════════════════════════════════════════════════════════
+
+/ping
+    └─ Check bot latency and response time
+
+/langmenu
+    └─ Post an interactive language selection menu
+    └─ React with flags to set your language preference
+
+/translate text: "text" target: [language]
+    └─ Translate specific text to any language
+    └─ Example: /translate text: "Hello" target: es
+
+/setlang language: [language]
+    └─ Set your default translation language
+    └─ Example: /setlang language: es
+
+/autochannel language: [language]
+    └─ [ADMIN ONLY] Auto-translate all messages in this channel
+    └─ Example: /autochannel language: es
+
+
+═══════════════════════════════════════════════════════════════
+4. REACTION FEATURES
+═══════════════════════════════════════════════════════════════
+
+🌐 REACT TO TRANSLATE
+    └─ Find any message in the chat
+    └─ Click a flag reaction (🇺🇸 🇪🇸 🇫🇷 🇩🇪 🇯🇵 🇨🇳 etc.)
+    └─ The bot replies with the translated message
+    └─ Your language preference is automatically saved
+
+💾 SET YOUR LANGUAGE
+    └─ React to ANY message with a flag
+    └─ Your preferred language is saved
+    └─ Used for: @mention translations and default /translate
+
+🎯 AVAILABLE FLAGS
+    └─ 🇺🇸 / 🇬🇧 → English (en)
+    └─ 🇪🇸 → Spanish (es)
+    └─ 🇫🇷 → French (fr)
+    └─ 🇩🇪 → German (de)
+    └─ 🇯🇵 → Japanese (ja)
+    └─ 🇨🇳 → Chinese (zh)
+    └─ 🇮🇹 → Italian (it)
+    └─ 🇵🇹 → Portuguese (pt)
+    └─ 🇷🇺 → Russian (ru)
+    └─ 🇰🇷 → Korean (ko)
+    └─ 🇦🇪 → Arabic (ar)
+    └─ 🇮🇳 → Hindi (hi)
+    └─ 🇳🇱 → Dutch (nl)
+    └─ 🇬🇷 → Greek (el)
+    └─ 🇹🇷 → Turkish (tr)
+    └─ 🇻🇳 → Vietnamese (vi)
+    └─ 🇹🇭 → Thai (th)
+
+
+═══════════════════════════════════════════════════════════════
+5. AUTO-TRANSLATION FEATURES
+═══════════════════════════════════════════════════════════════
+
+📢 MENTION THE BOT
+    └─ Type @BotName followed by your message
+    └─ Example: @PolyglotTranslator Hello how are you?
+    └─ Bot translates to YOUR saved language
+    └─ Works in any channel
+
+📢 AUTO-TRANSLATE CHANNEL (Admin Only)
+    └─ Use !autochannel [language] in any channel
+    └─ Example: !autochannel es
+    └─ EVERY message in that channel gets auto-translated
+    └─ Each message gets an embed reply with translation
+    └─ To stop: Use !autochannel [language] again or remove
+
+📢 REACTION TRANSLATION
+    └─ React with ANY flag to ANY message
+    └─ Bot translates to that flag's language
+    └─ Your language preference is saved
+
+
+═══════════════════════════════════════════════════════════════
+6. HOW IT WORKS
+═══════════════════════════════════════════════════════════════
+
+🔍 Language Detection
+    └─ The bot automatically detects the source language
+    └─ No need to specify source language
+
+💾 User Preferences
+    └─ Your preferred language is saved in a database
+    └─ Remembers your preference even after bot restarts
+    └─ Used for: @mention translations and default commands
+
+⚡ Performance
+    └─ Translations are cached for speed
+    └─ Frequent phrases translate instantly
+    └─ Each user has a cooldown to prevent spam
+
+🔄 How Reaction Translation Works
+    └─ You react with a flag to a message
+    └─ Bot reads the message content
+    └─ Translates to the flag's language
+    └─ Replies with a nice embed showing original + translation
+    └─ Your language preference is saved automatically
+
+
+═══════════════════════════════════════════════════════════════
+7. EXAMPLES
+═══════════════════════════════════════════════════════════════
+
+📝 TEXT COMMAND EXAMPLES
+
+    !ping
+    → "🏓 Pong! Latency: 42ms"
+
+    !translate "Good morning everyone!" target: es
+    → "¡Buenos días a todos!"
+
+    !translate "How are you doing?" target: fr
+    → "Comment allez-vous?"
+
+    !setlang fr
+    → "✅ Your default language is now FR"
+
+    !mylang
+    → "🌐 Your preferred language is FR"
+
+    !languages
+    → Shows all available languages and flags
+
+    !autochannel es
+    → "✅ This channel will now auto-translate to ES"
+
+    !testtranslate "Hello world"
+    → Tests translation to Spanish, French, and German
+
+📝 SLASH COMMAND EXAMPLES
+
+    /ping
+    → "🏓 Pong! Latency: 42ms"
+
+    /translate text: "Good morning" target: es
+    → "¡Buenos días!"
+
+    /setlang language: fr
+    → "✅ Your default language is now FR"
+
+    /autochannel language: es
+    → "✅ This channel will now auto-translate to ES"
+
+📝 REACTION EXAMPLES
+
+    User A: "I love this server!"
+    User B: [clicks 🇫🇷 on User A's message]
+    Bot: "🌐 Translation to FR
+          J'adore ce serveur!
+          📝 Original: I love this server!"
+
+    User A: "What time is it?"
+    User B: [clicks 🇪🇸 on User A's message]
+    Bot: "🌐 Translation to ES
+          ¿Qué hora es?
+          📝 Original: What time is it?"
+
+📝 MENTION EXAMPLES
+
+    @PolyglotTranslator How are you doing today?
+    → Bot translates to YOUR saved language
+
+    @PolyglotTranslator What is the weather like?
+    → Bot translates to YOUR saved language
+
+
+═══════════════════════════════════════════════════════════════
+8. AVAILABLE LANGUAGES
+═══════════════════════════════════════════════════════════════
+
+    Flag    Code    Language
+    ──────────────────────────────
+    🇺🇸/🇬🇧  en      English
+    🇪🇸     es      Spanish
+    🇫🇷     fr      French
+    🇩🇪     de      German
+    🇯🇵     ja      Japanese
+    🇨🇳     zh      Chinese
+    🇮🇹     it      Italian
+    🇵🇹     pt      Portuguese
+    🇷🇺     ru      Russian
+    🇰🇷     ko      Korean
+    🇦🇪     ar      Arabic
+    🇮🇳     hi      Hindi
+    🇳🇱     nl      Dutch
+    🇬🇷     el      Greek
+    🇹🇷     tr      Turkish
+    🇻🇳     vi      Vietnamese
+    🇹🇭     th      Thai
+
+    To use a language, use its code in commands:
+    !translate "text" target: es
+    !setlang fr
+    /setlang language: de
+
+
+═══════════════════════════════════════════════════════════════
+9. TIPS & BEST PRACTICES
+═══════════════════════════════════════════════════════════════
+
+💡 TIP 1: Set your language once
+    └─ React with a flag once to save your language
+    └─ The bot remembers it for all future translations
+
+💡 TIP 2: Use !langmenu for easy setup
+    └─ Type !langmenu to see all available flags
+    └─ React to the menu to set your language
+
+💡 TIP 3: Auto-translate busy channels
+    └─ Admins can set !autochannel [language]
+    └─ Great for international channels
+
+💡 TIP 4: Quick translation
+    └─ React with a flag to any message
+    └─ Fastest way to translate without typing
+
+💡 TIP 5: Mention the bot for private translation
+    └─ @BotName translates to YOUR saved language
+    └─ Perfect for personal translation needs
+
+💡 TIP 6: Check your language anytime
+    └─ Use !mylang to see your saved preference
+    └─ Change it anytime with !setlang
+
+💡 TIP 7: Admin tips
+    └─ Use !autochannel in multiple channels
+    └─ Each channel can have a different target language
+    └─ Perfect for language-learning servers
+
+
+═══════════════════════════════════════════════════════════════
+10. TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+❌ "Bot doesn't respond to reactions"
+    └─ Check your internet connection
+    └─ Make sure you're not reacting to your own message
+    └─ Wait a few seconds and try again
+
+❌ "Command not found"
+    └─ Make sure you're using ! prefix for text commands
+    └─ Make sure you're using / prefix for slash commands
+    └─ Type just the command: !translate (not !translate hello)
+
+❌ "Translation failed"
+    └─ Check your internet connection
+    └─ Try a shorter message
+    └─ Wait a few seconds and try again
+
+❌ "Rate limited (429 error)"
+    └─ You're sending too many requests too quickly
+    └─ Wait 10 seconds before trying again
+    └─ The bot has built-in cooldowns to prevent this
+
+❌ "No response from bot"
+    └─ Check if bot is online (green dot)
+    └─ Check channel permissions for the bot
+    └─ Make sure bot has "Send Messages" permission
+
+❌ "Slash commands not appearing"
+    └─ Wait 5-10 minutes after bot starts
+    └─ The bot syncs on startup
+    └─ Try restarting Discord
+
+❌ "Bot doesn't auto-translate channel"
+    └─ Make sure you used !autochannel [language]
+    └─ Make sure you're an admin
+    └─ The command only works in the channel you type it in
+
+❌ "My language preference isn't saved"
+    └─ React with a flag to any message
+    └─ Use !setlang [language] to manually set it
+    └─ Use !mylang to check your saved preference
+
+
+═══════════════════════════════════════════════════════════════
+11. COMMAND QUICK REFERENCE
+═══════════════════════════════════════════════════════════════
+
+    Command                     Description
+    ──────────────────────────────────────────────────────────
+    !ping                       Check bot latency
+    !langmenu                   Show language selection menu
+    !translate "text" target:X  Translate text to language X
+    !setlang X                  Set your default language to X
+    !mylang                     Check your saved language
+    !languages                  Show all available languages
+    !autochannel X              [Admin] Auto-translate channel
+    !testtranslate "text"       Test translation to 3 languages
+    ──────────────────────────────────────────────────────────
+    /ping                       Check bot latency
+    /langmenu                   Show language selection menu
+    /translate text: "t" target:X Translate text to language X
+    /setlang language: X        Set your default language to X
+    /autochannel language: X    [Admin] Auto-translate channel
+    ──────────────────────────────────────────────────────────
+    React with flag             Translate message to that language
+    @BotName                    Translate mention to your language
+
+    X = Language code (en, es, fr, de, ja, zh, etc.)
+
+
+═══════════════════════════════════════════════════════════════
+12. ADMIN COMMANDS
+═══════════════════════════════════════════════════════════════
+
+    !autochannel [language]
+    └─ Auto-translate all messages in the current channel
+    └─ Example: !autochannel es
+    └─ Requires: Manage Channels permission
+
+    Removing auto-translate:
+    └─ !autochannel remove
+    └─ Or simply delete the channel and recreate
+
+
+═══════════════════════════════════════════════════════════════
+13. COMMON USE CASES
+═══════════════════════════════════════════════════════════════
+
+🌍 International Communities
+    └─ Members can translate messages to their native language
+    └─ React with flag to understand any message
+    └─ Auto-translate channels for multilingual discussions
+
+📚 Language Learning Servers
+    └─ Students can translate messages to their target language
+    └─ Practice reading and comprehension
+    └─ Quick translation of unfamiliar words/phrases
+
+🌐 Global Gaming Communities
+    └─ Translate messages from players worldwide
+    └─ Understand strategies and conversations
+    └─ Break language barriers between players
+
+📝 Content Creators
+    └─ Translate announcements to multiple languages
+    └─ Auto-translate important channels
+    └─ Reach wider audience
+
+💼 Business/Collaboration
+    └─ Translate project updates
+    └─ Understand international team members
+    └─ Bridge communication gaps
+
+
+═══════════════════════════════════════════════════════════════
+14. FREQUENTLY ASKED QUESTIONS
+═══════════════════════════════════════════════════════════════
+
+Q: How do I set my language?
+A: React with any flag to any message, or use !setlang [code]
+
+Q: How do I translate a message?
+A: React with a flag to the message, or use !translate
+
+Q: Does the bot save my language preference?
+A: Yes! It's saved in a database and remembered forever.
+
+Q: Can I have different languages for different servers?
+A: Yes! Your language preference is saved per server.
+
+Q: Does the bot assign roles?
+A: No. The bot only saves preferences and translates messages.
+
+Q: Is the translation free?
+A: Yes! The bot uses free translation APIs.
+
+Q: How fast is the translation?
+A: Most translations complete in under 1 second.
+
+Q: What languages are supported?
+A: 18+ languages including English, Spanish, French, German, Japanese, Chinese, and more.
+
+Q: Can I translate long messages?
+A: Yes, up to 500 characters in the embed display.
+
+Q: Does the bot work in DMs?
+A: Yes, the bot works in DMs as well as servers.
+
+
+═══════════════════════════════════════════════════════════════
+15. SUPPORT
+═══════════════════════════════════════════════════════════════
+
+If you need help with the bot:
+
+📧 Contact: [Your Email or Support Server]
+🔗 Discord Server: [Your Support Server Invite]
+📖 Documentation: [Your Link]
+
+For server admins:
+    └─ The bot uses a local SQLite database
+    └─ All user preferences are stored locally
+    └─ No external data storage used
+
+For bug reports:
+    └─ Include: What happened, What you expected, Command used
+    └─ Check PowerShell/console for error messages
+    └─ Share the error with your admin
+
+
+═══════════════════════════════════════════════════════════════
+           🌐 THANK YOU FOR USING POLYGLOT TRANSLATOR BOT!
+═══════════════════════════════════════════════════════════════

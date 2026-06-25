@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}User Management - Polyglot Bot{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-people"></i> User Management</h1>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="bi bi-funnel"></i> Filter by Server
+    </div>
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-6">
+                <select name="guild_id" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Servers</option>
+                    {% for guild in guilds %}
+                    <option value="{{ guild.guild_id }}" {% if guild.guild_id == selected_guild %}selected{% endif %}>
+                        Server {{ guild.guild_id }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Filter
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="bi bi-list"></i> User Preferences
+        <span class="badge bg-primary float-end">{{ users|length }} users</span>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Guild ID</th>
+                        <th>Language</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td><code>{{ user.user_id }}</code></td>
+                        <td>{{ user.guild_id }}</td>
+                        <td>
+                            <span class="badge bg-info">{{ user.target_lang.upper() }}</span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" onclick="deleteUser('{{ user.user_id }}', '{{ user.guild_id }}')">
+                                <i class="bi bi-trash"></i> Remove
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">
+                            <i class="bi bi-inbox"></i> No users registered
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

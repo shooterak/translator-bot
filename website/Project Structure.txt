@@ -1,0 +1,22 @@
+translator-bot/
+├── venv/
+├── bot.py
+├── translator.py
+├── database.py
+├── run.bat
+├── .env
+├── web/
+│   ├── app.py              # Flask web server
+│   ├── requirements.txt    # Web dependencies
+│   ├── static/
+│   │   ├── css/
+│   │   │   └── style.css   # Dashboard styles
+│   │   └── js/
+│   │       └── dashboard.js # Dashboard JavaScript
+│   └── templates/
+│       ├── base.html       # Base template
+│       ├── index.html      # Dashboard homepage
+│       ├── settings.html   # Settings page
+│       ├── channels.html   # Channel management
+│       ├── users.html      # User management
+│       └── stats.html      # Statistics page

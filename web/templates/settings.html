@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Polyglot Bot{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-gear"></i> Settings</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-info-circle"></i> Bot Information
+            </div>
+            <div class="card-body">
+                <p><strong>Status:</strong> <span class="badge bg-success">Online</span></p>
+                <p><strong>Version:</strong> 1.0.0</p>
+                <p><strong>Framework:</strong> discord.py</p>
+                <p><strong>Translation Provider:</strong> Google Translate</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-translate"></i> Available Languages
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <ul class="list-unstyled">
+                            <li>🇺🇸 English (en)</li>
+                            <li>🇪🇸 Spanish (es)</li>
+                            <li>🇫🇷 French (fr)</li>
+                            <li>🇩🇪 German (de)</li>
+                            <li>🇯🇵 Japanese (ja)</li>
+                            <li>🇨🇳 Chinese (zh)</li>
+                            <li>🇮🇹 Italian (it)</li>
+                            <li>🇵🇹 Portuguese (pt)</li>
+                            <li>🇷🇺 Russian (ru)</li>
+                        </ul>
+                    </div>
+                    <div class="col-6">
+                        <ul class="list-unstyled">
+                            <li>🇰🇷 Korean (ko)</li>
+                            <li>🇦🇪 Arabic (ar)</li>
+                            <li>🇮🇳 Hindi (hi)</li>
+                            <li>🇳🇱 Dutch (nl)</li>
+                            <li>🇬🇷 Greek (el)</li>
+                            <li>🇹🇷 Turkish (tr)</li>
+                            <li>🇻🇳 Vietnamese (vi)</li>
+                            <li>🇹🇭 Thai (th)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-question-circle"></i> Help & Commands
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Text Commands</h6>
+                        <ul class="list-unstyled">
+                            <li><code>!ping</code> - Check latency</li>
+                            <li><code>!langmenu</code> - Language menu</li>
+                            <li><code>!translate "text" target:X</code></li>
+                            <li><code>!setlang X</code> - Set language</li>
+                            <li><code>!mylang</code> - Check language</li>
+                            <li><code>!languages</code> - All languages</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Slash Commands</h6>
+                        <ul class="list-unstyled">
+                            <li><code>/ping</code> - Check latency</li>
+                            <li><code>/langmenu</code> - Language menu</li>
+                            <li><code>/translate</code> - Translate text</li>
+                            <li><code>/setlang</code> - Set language</li>
+                            <li><code>/autochannel</code> - Auto channel</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Admin Commands</h6>
+                        <ul class="list-unstyled">
+                            <li><code>!autochannel X</code> - Auto-translate channel</li>
+                            <li><code>/autochannel language:X</code></li>
+                            <li><span class="text-muted">Requires Manage Channels</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
