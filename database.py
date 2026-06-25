@@ -5,9 +5,38 @@ DB_PATH = "translator.db"
 
 async def init_db():
     async with aiosqlite.connect(DB_PATH) as db:
-        # Existing tables...
+        # Guild settings (auto-translate channels)
         await db.execute("""
             CREATE TABLE IF NOT EXISTS guild_settings (
+                guild_id INTEGER,
+                channel_id INTEGER PRIMARY KEY,
+                target_lang TEXT NOT NULL
+            )
+        """)
+        
+        # User preferences
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS user_prefs (
+                user_id INTEGER,
+                guild_id INTEGER,
+                target_lang TEXT NOT NULL,
+                PRIMARY KEY (user_id, guild_id)
+            )
+        """)
+        
+        # Cross-channel relays
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS relays (
+                guild_id INTEGER,
+                source_channel INTEGER PRIMARY KEY,
+                target_channel INTEGER NOT NULL,
+                target_lang TEXT NOT NULL
+            )
+        """)
+        
+        # Server settings (customization)
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS server_settings (
                 guild_id INTEGER PRIMARY KEY,
                 prefix TEXT DEFAULT '!',
                 auto_translate_enabled INTEGER DEFAULT 1,
@@ -22,6 +51,7 @@ async def init_db():
             )
         """)
         
+        # Custom responses
         await db.execute("""
             CREATE TABLE IF NOT EXISTS custom_responses (
                 guild_id INTEGER,
@@ -33,6 +63,7 @@ async def init_db():
             )
         """)
         
+        # Command aliases
         await db.execute("""
             CREATE TABLE IF NOT EXISTS command_aliases (
                 guild_id INTEGER,
@@ -42,6 +73,7 @@ async def init_db():
             )
         """)
         
+        # Feature toggles
         await db.execute("""
             CREATE TABLE IF NOT EXISTS feature_toggles (
                 guild_id INTEGER,
@@ -51,6 +83,7 @@ async def init_db():
             )
         """)
         
+        # Channel overrides
         await db.execute("""
             CREATE TABLE IF NOT EXISTS channel_overrides (
                 guild_id INTEGER,
@@ -63,12 +96,82 @@ async def init_db():
         
         await db.commit()
 
-# ===== GUILD SETTINGS =====
+# ===== CHANNEL SETTINGS =====
+
+async def get_channel_lang(channel_id: int) -> Optional[str]:
+    async with aiosqlite.connect(DB_PATH) as db:
+        async with db.execute("SELECT target_lang FROM guild_settings WHERE channel_id = ?", (channel_id,)) as cursor:
+            row = await cursor.fetchone()
+            return row[0] if row else None
+
+async def set_channel_lang(guild_id: int, channel_id: int, lang: str):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute(
+            "INSERT OR REPLACE INTO guild_settings (guild_id, channel_id, target_lang) VALUES (?, ?, ?)", 
+            (guild_id, channel_id, lang)
+        )
+        await db.commit()
+
+# ===== USER PREFERENCES =====
+
+async def get_user_lang(user_id: int, guild_id: int) -> Optional[str]:
+    async with aiosqlite.connect(DB_PATH) as db:
+        async with db.execute(
+            "SELECT target_lang FROM user_prefs WHERE user_id = ? AND guild_id = ?", 
+            (user_id, guild_id)
+        ) as cursor:
+            row = await cursor.fetchone()
+            return row[0] if row else None
+
+async def set_user_lang(user_id: int, guild_id: int, lang: str):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute(
+            "INSERT OR REPLACE INTO user_prefs (user_id, guild_id, target_lang) VALUES (?, ?, ?)", 
+            (user_id, guild_id, lang)
+        )
+        await db.commit()
+
+async def delete_user_pref(user_id: int, guild_id: int):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute(
+            "DELETE FROM user_prefs WHERE user_id = ? AND guild_id = ?", 
+            (user_id, guild_id)
+        )
+        await db.commit()
+
+# ===== RELAYS =====
+
+async def get_relay_target(source_channel: int) -> Optional[Dict]:
+    async with aiosqlite.connect(DB_PATH) as db:
+        async with db.execute(
+            "SELECT target_channel, target_lang FROM relays WHERE source_channel = ?", 
+            (source_channel,)
+        ) as cursor:
+            row = await cursor.fetchone()
+            if row:
+                return {"target_channel": row[0], "target_lang": row[1]}
+            return None
+
+async def set_relay(guild_id: int, source: int, target: int, lang: str):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute(
+            "INSERT OR REPLACE INTO relays (guild_id, source_channel, target_channel, target_lang) VALUES (?, ?, ?, ?)", 
+            (guild_id, source, target, lang)
+        )
+        await db.commit()
+
+async def delete_relay(source_channel: int):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute("DELETE FROM relays WHERE source_channel = ?", (source_channel,))
+        await db.commit()
+
+# ===== SERVER SETTINGS =====
 
 async def get_guild_settings(guild_id: int) -> Dict:
     async with aiosqlite.connect(DB_PATH) as db:
         async with db.execute(
-            "SELECT * FROM guild_settings WHERE guild_id = ?", (guild_id,)
+            "SELECT * FROM server_settings WHERE guild_id = ?", 
+            (guild_id,)
         ) as cursor:
             row = await cursor.fetchone()
             if row:
@@ -90,10 +193,21 @@ async def get_guild_settings(guild_id: int) -> Dict:
 
 async def update_guild_setting(guild_id: int, key: str, value):
     async with aiosqlite.connect(DB_PATH) as db:
-        await db.execute(
-            f"INSERT OR REPLACE INTO guild_settings (guild_id, {key}) VALUES (?, ?)",
-            (guild_id, value)
-        )
+        # Check if guild exists
+        async with db.execute("SELECT guild_id FROM server_settings WHERE guild_id = ?", (guild_id,)) as cursor:
+            exists = await cursor.fetchone()
+        
+        if exists:
+            await db.execute(
+                f"UPDATE server_settings SET {key} = ? WHERE guild_id = ?",
+                (value, guild_id)
+            )
+        else:
+            # Insert with defaults
+            await db.execute(
+                f"INSERT INTO server_settings (guild_id, {key}) VALUES (?, ?)",
+                (guild_id, value)
+            )
         await db.commit()
 
 # ===== CUSTOM RESPONSES =====
@@ -183,8 +297,9 @@ async def is_feature_enabled(guild_id: int, feature: str) -> bool:
             row = await cursor.fetchone()
             if row:
                 return bool(row[0])
-            # Default: all features enabled
-            return True
+            return True  # Default: enabled
+
+# ===== CHANNEL OVERRIDES =====
 
 async def set_channel_override(guild_id: int, channel_id: int, feature: str, enabled: bool):
     async with aiosqlite.connect(DB_PATH) as db:
